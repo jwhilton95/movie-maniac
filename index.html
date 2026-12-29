@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Movie Maniac</title>
+<meta name="claude:search" content="A guide to new movies coming out soon. Each film shows its release date, age rating, a predicted score from its cast and director's past films, user and critic review scores, and its top three cast members; clicking a film opens its full synopsis, cast and crew. Dark green cinema-style page with poster cards, search, sort and filters, and live data from TMDB and OMDb.">
+<meta name="description" content="Upcoming cinema releases with age ratings, predicted scores, user and critic reviews, and the top cast of every film.">
+<meta property="og:title" content="Movie Maniac">
+<meta property="og:description" content="Upcoming cinema releases with age ratings, predicted scores, user and critic reviews, and the top cast of every film.">
+<meta name="theme-color" content="#08140e">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css?v=3">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="logo">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="9" width="26" height="18" rx="3" fill="#1d6b45"/><path d="M3 9l5-6h5l-5 6zm9 0l5-6h5l-5 6zm9 0l5-6h3v6z" fill="#ecf6f0"/><circle cx="16" cy="18" r="4" fill="#b8f26b"/></svg>
+      Movie Maniac
+    </div>
+    <nav>
+      <a href="#films">Films</a>
+      <a href="#how">How scores work</a>
+      <button class="btn main" id="openSettings" type="button">Connect live data</button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <svg class="curtain" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="fold" x1="0" x2="1">
+        <stop offset="0" stop-color="#0a2e1c"/><stop offset=".5" stop-color="#1f7a4b"/><stop offset="1" stop-color="#0a2e1c"/>
+      </linearGradient>
+    </defs>
+    <g fill="url(#fold)">
+      <path d="M0 0h60c-10 180 10 330 -20 500H0z"/><path d="M50 0h60c-12 170 14 340 -26 500H40z"/><path d="M100 0h50c-8 160 16 330 -24 500h-46z"/>
+      <path d="M1200 0h-60c10 180-10 330 20 500h40z"/><path d="M1150 0h-60c12 170-14 340 26 500h44z"/><path d="M1100 0h-50c8 160-16 330 24 500h46z"/>
+    </g>
+    <path d="M0 0h1200v34c-60 22-120 22-200 0s-140-22-200 0-140 22-200 0-140-22-200 0-140 22-200 0S60 12 0 34z" fill="#1f7a4b"/>
+  </svg>
+  <div class="wrap">
+    <div>
+      <h1>What's opening at the cinema next</h1>
+      <p class="lede">Upcoming releases with their age rating, a predicted score, user and critic reviews as they arrive, and the three leads in every film.</p>
+      <div class="stats" id="stats"></div>
+    </div>
+    <article class="feat" id="feature" aria-label="Next big release"></article>
+  </div>
+</section>
+
+<section class="controls" id="films">
+  <div class="wrap">
+    <label class="pick" for="regionPick">Region
+      <select id="regionPick"><!-- options copied from the settings dialog's #region list by main.js --></select>
+    </label>
+    <input id="q" type="search" placeholder="Search titles or cast" aria-label="Search titles or cast">
+    <select id="sort" aria-label="Sort films">
+      <option value="date">Soonest first</option>
+      <option value="pred">Highest predicted score</option>
+      <option value="pop">Most anticipated</option>
+      <option value="user">Highest user score</option>
+    </select>
+    <div class="chips" id="certs" role="group" aria-label="Filter by age rating"></div>
+    <span class="status" id="status"></span>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="grid" id="grid"></div>
+</main>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <h2>How the scores work</h2>
+    <div><h3>Age rating</h3><p>The official certification for your chosen country, such as PG-13 or R in the US. A dashed badge means the film hasn't been rated yet.</p></div>
+    <div><h3>Predicted score</h3><p>An estimate, not a review: the average TMDB user score of the director's and top three cast members' past films (each with at least 200 votes), director weighted 40%, cast 60%.</p></div>
+    <div><h3>User score</h3><p>TMDB's audience rating out of 10, with the newest written user review. It appears once enough people have voted, usually around release.</p></div>
+    <div><h3>Critic score</h3><p>Rotten Tomatoes and Metacritic from OMDb, shown when critics have published reviews. Until then the card says "Not yet reviewed".</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span id="source">Showing sample films. Connect live data to see real releases.</span>
+    <span>Movie data from <a href="https://www.themoviedb.org/">TMDB</a> and <a href="https://www.omdbapi.com/">OMDb</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
+  </div>
+</footer>
+
+<dialog id="settings">
+  <form id="setForm" method="dialog">
+    <h2>Connect live data</h2>
+    <p class="note">Keys are saved only in this browser. Get a free TMDB key at <a href="https://www.themoviedb.org/settings/api">themoviedb.org/settings/api</a> and an optional OMDb key for critic scores at <a href="https://www.omdbapi.com/apikey.aspx">omdbapi.com/apikey.aspx</a>.</p>
+    <label>TMDB API key or read access token
+      <input id="tmdbKey" type="password" autocomplete="off" spellcheck="false">
+    </label>
+    <label>OMDb API key <small>Optional. Adds Rotten Tomatoes and Metacritic.</small>
+      <input id="omdbKey" type="password" autocomplete="off" spellcheck="false">
+    </label>
+    <label>Country for release dates and age ratings
+      <select id="region">
+        <option value="US">United States</option><option value="GB">United Kingdom</option><option value="CA">Canada</option>
+        <option value="AU">Australia</option><option value="IE">Ireland</option><option value="NZ">New Zealand</option>
+        <option value="DE">Germany</option><option value="FR">France</option><option value="IN">India</option>
+      </select>
+    </label>
+    <label>How far ahead to look
+      <select id="ahead">
+        <option value="30">Next 30 days</option><option value="60">Next 60 days</option><option value="90" selected>Next 90 days</option><option value="180">Next 6 months</option>
+      </select>
+    </label>
+    <p class="note" id="setMsg"></p>
+    <div class="row">
+      <button class="btn" type="button" id="useSample">Use sample films</button>
+      <button class="btn" type="button" id="closeSettings">Cancel</button>
+      <button class="btn main" type="submit" id="saveSettings">Load live films</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="film" aria-label="Film details"><div class="fd" id="filmBody"></div></dialog>
+
+<!-- "?v=3": raise this number whenever you change the CSS or JS, so browsers fetch the new files. Scripts load in order and share the page scope. Plain scripts (not modules) so the site also works when index.html is opened straight from disk. -->
+<script src="js/utils.js?v=3" defer></script>
+<script src="js/sample-data.js?v=3" defer></script>
+<script src="js/render.js?v=3" defer></script>
+<script src="js/api.js?v=3" defer></script>
+<script src="js/main.js?v=3" defer></script>
+</body>
+</html>
